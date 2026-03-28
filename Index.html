@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Banjara Jadugar - Chaprassi Form</title>
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f3e8ff, #fce7f3);
+      margin:0;
+      padding:20px;
+    }
+    .container{
+      max-width: 900px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+    .card{
+      background:white;
+      padding:20px;
+      border-radius:20px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    }
+    input, textarea, button{
+      width:100%;
+      padding:10px;
+      margin:8px 0;
+      border-radius:10px;
+      border:1px solid #ccc;
+      box-sizing:border-box;
+    }
+    button{
+      background:#7c3aed;
+      color:white;
+      font-weight:bold;
+      cursor:pointer;
+      border:none;
+    }
+    .success{
+      font-size:22px;
+      font-weight:bold;
+    }
+    .app-box{
+      border:1px solid #ddd;
+      padding:10px;
+      border-radius:10px;
+      margin-top:10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <h1>Banjara Jadugar</h1>
+    <h3>Chaprassi Job Application Form</h3>
+
+    <form id="jobForm">
+      <input type="text" id="name" placeholder="Naam" required>
+      <input type="text" id="fatherName" placeholder="Father Name" required>
+      <textarea id="address" placeholder="Address" required></textarea>
+      <input type="text" id="aadhaar" placeholder="Aadhaar Number" maxlength="12" required>
+      <input type="tel" id="mobile" placeholder="Mobile Number" maxlength="10" required>
+
+      <label>Photo Upload</label>
+      <input type="file" id="photo" accept="image/*" required>
+
+      <label>12th Marksheet PDF</label>
+      <input type="file" id="marksheet" accept="application/pdf" required>
+
+      <button type="submit">Confirm & Submit</button>
+    </form>
+
+    <div id="successMessage"></div>
+  </div>
+
+  <div class="card">
+    <h2>Owner Admin Panel</h2>
+    <div id="applications">Abhi koi application nahi aayi.</div>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById("jobForm");
+  const successMessage = document.getElementById("successMessage");
+  const applications = document.getElementById("applications");
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const fatherName = document.getElementById("fatherName").value;
+    const address = document.getElementById("address").value;
+    const aadhaar = document.getElementById("aadhaar").value;
+    const mobile = document.getElementById("mobile").value;
+
+    successMessage.innerHTML = 
+      "<p class='success'>Congratulations, " + name + "! 🎉</p><p>Aapka form successfully submit ho gaya hai.</p>";
+
+    applications.innerHTML += `
+      <div class="app-box">
+        <p><b>Naam:</b> ${name}</p>
+        <p><b>Father:</b> ${fatherName}</p>
+        <p><b>Mobile:</b> ${mobile}</p>
+        <p><b>Aadhaar:</b> ${aadhaar}</p>
+        <p><b>Address:</b> ${address}</p>
+      </div>
+    `;
+
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
